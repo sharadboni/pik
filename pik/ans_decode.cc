@@ -96,6 +96,9 @@ Status ReadHistogram(int precision_bits, std::vector<int>* counts,
         input->FillBitBuffer();
         int rle_length = input->PeekFixedBits<8>();
         input->Advance(8);
+        if (rle_length < 2) {
+          return PIK_FAILURE("Invalid RLE length in histogram");
+        }
         same[i] = rle_length;
         i += rle_length - 2;
         continue;

@@ -951,6 +951,9 @@ bool DecodeDequantControlField(BitReader* PIK_RESTRICT br,
     for (size_t x = 0; x < dequant_cf->xsize(); ++x) {
       br->FillBitBuffer();
       row[x] = decoder.ReadSymbol(entropy, br);
+      if (row[x] >= kMaxQuantControlFieldValue) {
+        return PIK_FAILURE("dequant_cf value out of range");
+      }
     }
   }
   PIK_RETURN_IF_ERROR(br->JumpToByteBoundary());

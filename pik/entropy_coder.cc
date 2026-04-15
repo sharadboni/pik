@@ -973,6 +973,10 @@ bool DecodeQuantField(BitReader* PIK_RESTRICT br,
         } else {
           row_quant[bx] = UnpackSigned(q) + predicted_quant;
         }
+        if (by + acs.covered_blocks_y() > ysize ||
+            bx + acs.covered_blocks_x() > xsize) {
+          return PIK_FAILURE("AC strategy extends outside quant field");
+        }
         for (size_t iy = 0; iy < acs.covered_blocks_y(); iy++) {
           for (size_t ix = 0; ix < acs.covered_blocks_x(); ix++) {
             row_quant[bx + iy * stride + ix] = row_quant[bx];
@@ -997,6 +1001,10 @@ bool DecodeQuantField(BitReader* PIK_RESTRICT br,
           row_quant[bx] = decoder->ReadSymbol(context_map[quant_ctx], br) + 1;
         } else {
           row_quant[bx] = UnpackSigned(q) + predicted_quant;
+        }
+        if (by + acs.covered_blocks_y() > ysize ||
+            bx + acs.covered_blocks_x() > xsize) {
+          return PIK_FAILURE("AC strategy extends outside quant field");
         }
         for (size_t iy = 0; iy < acs.covered_blocks_y(); iy++) {
           for (size_t ix = 0; ix < acs.covered_blocks_x(); ix++) {
